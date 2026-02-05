@@ -1,0 +1,30 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
+
+// --- ARREGLO SEGURO PARA PLUGINS ---
+// En lugar de "afterEvaluate", usamos "plugins.withId"
+// Esto detecta cuando se carga una librería (como audioplayers) 
+// y le fuerza la versión 34 inmediatamente, antes de que dé error.
+subprojects {
+    project.plugins.withId('com.android.library') {
+        project.android {
+            compileSdk 34
+        }
+    }
+}

@@ -1,0 +1,102 @@
+name: flutter_application_1 # NO CAMBIES ESTO si ya tienes código escrito (rompería los imports)
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # UI y Animaciones
+  confetti: ^0.8.0
+  fluttertoast: ^8.2.8
+  animate_do: ^4.2.0
+  lottie: ^3.1.2
+  flutter_animate: ^4.5.0
+  flutter_custom_clippers: ^2.0.0
+  simple_animations: ^5.0.2
+  google_fonts: ^6.2.1
+  flutter_svg: ^2.0.10+1
+
+  # Multimedia
+  audioplayers: ^6.4.0
+  video_player: ^2.8.6
+  chewie: ^1.8.1
+  flutter_tts: ^4.0.2
+
+  # Funcionalidad y Correcciones
+  package_info_plus: ^8.0.2
+  sensors_plus: ^6.0.0
+  shared_preferences: ^2.2.2
+  intl: ^0.19.0
+  provider: ^6.0.0
+  
+  # Localización
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  generate: true
+  uses-material-design: true
+  
+  assets:
+    - assets/img/
+    # Iconos
+    - assets/icons/suma/
+    - assets/icons/resta/
+    - assets/icons/multi/
+    - assets/icons/division/
+    - assets/icons/memoria/
+    - assets/icons/secuencia/
+    - assets/icons/medidas/
+    - assets/icons/home/
+    # Audios
+    - assets/audios/suma/
+    - assets/audios/resta/
+    - assets/audios/multi/
+    - assets/audios/divi/
+    - assets/audios/formas/
+    - assets/audios/contar/
+    - assets/audios/secuencia/
+    - assets/audios/menor/
+    - assets/audios/cartas/
+    - assets/audios/patrones/
+    - assets/audios/historia/
+    - assets/audios/medidas/
+    - assets/audios/fracciones/
+    # Videos y Otros
+    - assets/videos/
+    - assets/thumbnails/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+
+# --- CONFIGURACIÓN CORREGIDA DEL ICONO ---
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/img/icon.png" # Icono para versiones antiguas y iOS
+  min_sdk_android: 21
+  
+  # ESTO SOLUCIONA EL TAMAÑO PEQUEÑO EN ANDROID:
+  adaptive_icon_background: "#ffffff"  # Fondo blanco para llenar el cuadrado/circulo
+  adaptive_icon_foreground: "assets/img/icon.png" # Tu logo puesto encima
+  
+  web:
+    generate: true
+    image_path: "assets/img/icon.png"
+    background_color: "#ffffff"
+    theme_color: "#ffffff"
